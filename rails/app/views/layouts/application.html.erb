@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Helpdesk" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Helpdesk">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50 text-gray-900">
+    <% if authenticated? %>
+      <header class="border-b border-gray-200 bg-white">
+        <nav class="mx-auto flex max-w-4xl items-center gap-4 px-5 py-3">
+          <%= link_to "Helpdesk", root_path, class: "mr-auto text-lg font-bold" %>
+          <span class="text-sm text-gray-600"><%= current_user.name %> (<%= current_user.role %>)</span>
+          <%= button_to "Sign out", session_path, method: :delete, class: "text-sm text-gray-700 underline cursor-pointer" %>
+        </nav>
+      </header>
+    <% end %>
+
+    <main class="mx-auto max-w-4xl px-5 py-8">
+      <% if alert %>
+        <p class="mb-5 rounded-lg bg-red-50 px-3 py-2 font-medium text-red-700" id="alert"><%= alert %></p>
+      <% end %>
+      <% if notice %>
+        <p class="mb-5 rounded-lg bg-green-50 px-3 py-2 font-medium text-green-700" id="notice"><%= notice %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

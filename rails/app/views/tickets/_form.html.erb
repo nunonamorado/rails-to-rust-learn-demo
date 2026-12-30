@@ -1,0 +1,33 @@
+<%# locals: (ticket:) %>
+<%= form_with model: ticket, class: "space-y-5" do |form| %>
+  <%= render "shared/errors", record: ticket %>
+
+  <div>
+    <%= form.label :title, class: "font-medium" %>
+    <%= form.text_field :title, required: true, maxlength: 120, class: input_classes %>
+  </div>
+
+  <div>
+    <%= form.label :description, class: "font-medium" %>
+    <%= form.textarea :description, rows: 6, required: true, class: input_classes %>
+  </div>
+
+  <% if current_user.agent? %>
+    <div class="grid gap-5 sm:grid-cols-3">
+      <div>
+        <%= form.label :status, class: "font-medium" %>
+        <%= form.select :status, Ticket.statuses.keys.map { |status| [ status.humanize, status ] }, {}, class: input_classes %>
+      </div>
+      <div>
+        <%= form.label :priority, class: "font-medium" %>
+        <%= form.select :priority, Ticket.priorities.keys.map { |priority| [ priority.humanize, priority ] }, {}, class: input_classes %>
+      </div>
+      <div>
+        <%= form.label :assignee_id, class: "font-medium" %>
+        <%= form.collection_select :assignee_id, User.agent.order(:name), :id, :name, { include_blank: "Unassigned" }, class: input_classes %>
+      </div>
+    </div>
+  <% end %>
+
+  <%= form.submit class: button_classes %>
+<% end %>

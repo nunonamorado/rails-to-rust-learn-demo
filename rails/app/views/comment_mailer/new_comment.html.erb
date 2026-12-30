@@ -1,0 +1,7 @@
+<p>Hi <%= @recipient.name %>,</p>
+
+<p><%= @comment.author.name %> commented on <strong><%= @ticket.title %></strong>:</p>
+
+<blockquote><%= simple_format(h(@comment.body)) %></blockquote>
+
+<p><%= link_to "View the ticket", ticket_url(@ticket) %></p>

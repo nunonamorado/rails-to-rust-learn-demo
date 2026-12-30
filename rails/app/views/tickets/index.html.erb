@@ -1,0 +1,38 @@
+<% content_for :title, "Tickets" %>
+
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-3xl font-bold"><%= current_user.agent? ? "All tickets" : "My tickets" %></h1>
+  <%= link_to "New ticket", new_ticket_path, class: button_classes %>
+</div>
+
+<nav class="mb-4 flex gap-4 text-sm" aria-label="Filter by status">
+  <%= link_to "All", tickets_path, class: @status ? "text-gray-600 underline" : "font-bold" %>
+  <% Ticket.statuses.each_key do |status| %>
+    <%= link_to status.humanize, tickets_path(status: status), class: @status == status ? "font-bold" : "text-gray-600 underline" %>
+  <% end %>
+</nav>
+
+<% if @tickets.any? %>
+  <ul class="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white">
+    <% @tickets.each do |ticket| %>
+      <li class="flex items-center gap-3 px-4 py-3">
+        <div class="mr-auto min-w-0">
+          <%= link_to ticket.title, ticket, class: "font-medium wrap-anywhere hover:underline" %>
+          <p class="text-sm text-gray-600">
+            #<%= ticket.id %> by <%= ticket.requester.name %>,
+            <%= ticket.assignee ? "assigned to #{ticket.assignee.name}" : "unassigned" %>
+          </p>
+        </div>
+        <%= badge ticket.priority if ticket.priority_high? %>
+        <%= badge ticket.status %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-gray-600">No tickets here.</p>
+<% end %>
+
+<nav class="mt-4 flex justify-between text-sm" aria-label="Pages">
+  <span><%= link_to "Newer", tickets_path(status: @status, page: @page - 1), class: "underline" if @page > 1 %></span>
+  <span><%= link_to "Older", tickets_path(status: @status, page: @next_page), class: "underline" if @next_page %></span>
+</nav>

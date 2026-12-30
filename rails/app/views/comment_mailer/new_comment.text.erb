@@ -1,0 +1,7 @@
+Hi <%= @recipient.name %>,
+
+<%= @comment.author.name %> commented on "<%= @ticket.title %>":
+
+<%= @comment.body %>
+
+View the ticket: <%= ticket_url(@ticket) %>

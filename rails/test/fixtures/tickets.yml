@@ -1,0 +1,12 @@
+printer:
+  title: Printer is jammed
+  description: It shows error E04.
+  status: in_progress
+  priority: high
+  requester: customer
+  assignee: agent
+
+vpn:
+  title: Cannot connect to the VPN
+  description: It times out.
+  requester: other_customer

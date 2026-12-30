@@ -1,0 +1,7 @@
+<% content_for :title, "New ticket" %>
+
+<h1 class="mb-6 text-3xl font-bold">New ticket</h1>
+
+<%= render "form", ticket: @ticket %>
+
+<%= link_to "Cancel", tickets_path, class: "mt-4 inline-block text-gray-600 underline" %>
